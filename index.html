@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دكان الدركتال للمواد الغذائية</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 15px;
+            color: #333;
+        }
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .product-list {
+            display: grid;
+            gap: 10px;
+        }
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .price {
+            color: var(--primary-color);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1 style="margin:0;">🏪 الدركتال للمواد الغذائية</h1>
+    <p style="margin:5px 0 0; opacity: 0.9;">أفضل جودة وأنسب الأسعار</p>
+</div>
+
+<input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="ابحث عن سلعة (مثلاً: سكر، زيت)..." class="search-box">
+
+<div id="productList" class="product-list">
+    <div class="product-card">
+        <span class="product-name">سكر ناعم (1 كيلو)</span>
+        <span class="price">6 ريال</span>
+    </div>
+    <div class="product-card">
+        <span class="product-name">أرز بسمتي (5 كيلو)</span>
+        <span class="price">48 ريال</span>
+    </div>
+    <div class="product-card">
+        <span class="product-name">زيت نباتي (1.5 لتر)</span>
+        <span class="price">19 ريال</span>
+    </div>
+    <div class="product-card">
+        <span class="product-name">حليب مجفف (900 جرام)</span>
+        <span class="price">40 ريال</span>
+    </div>
+    <div class="product-card">
+        <span class="product-name">مكرونة (علبة)</span>
+        <span class="price">4 ريال</span>
+    </div>
+</div>
+
+<a href="https://wa.me/0000000000" class="whatsapp-float">اطلب عبر واتساب 💬</a>
+
+<script>
+    function filterProducts() {
+        let input = document.getElementById('searchInput').value.toUpperCase();
+        let list = document.getElementById('productList');
+        let cards = list.getElementsByClassName('product-card');
+
+        for (let i = 0; i < cards.length; i++) {
+            let name = cards[i].getElementsByClassName('product-name')[0];
+            if (name.innerText.toUpperCase().indexOf(input) > -1) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
